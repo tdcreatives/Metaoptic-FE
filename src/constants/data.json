@@ -136,16 +136,12 @@
       "category": "Camera",
       "buyNow": "https://metaoptics.shop/products/iot-metalens-color-camera",
       "brochure": "/download/iot-metalens-color-camera-v2027July.pdf",
-      "userGuide": {
-        "name": "MOTViewer User Guide",
-        "link": "/download/MOTViewer-User-Guide_rev_3.3.pdf"
-      },
       "installer": {
         "name": "MOT Viewer installer files",
         "link": [
           {
             "name": "MOTViewer Installer Files",
-            "link": "/download/software/MOTviewer_v6.4.2_Setup.exe"
+            "link": "/verticals/ai/motviewer"
           },
           {
             "name": "Thorlabs Scientific Imaging Software",
@@ -215,16 +211,12 @@
       "category": "Camera",
       "buyNow": "https://metaoptics.shop/products/iot-rectangular-metalens-color-camera",
       "brochure": "/download/iot-rectangular-metalens-color-camera-v2027July.pdf",
-      "userGuide": {
-        "name": "MOTViewer User Guide",
-        "link": "/download/MOTViewer-User-Guide_rev_3.3.pdf"
-      },
       "installer": {
         "name": "MOT Viewer installer files",
         "link": [
           {
             "name": "MOTViewer Installer Files",
-            "link": "/download/software/MOTviewer_v6.4.2_Setup.exe"
+            "link": "/verticals/ai/motviewer"
           },
           {
             "name": "Thorlabs Scientific Imaging Software",

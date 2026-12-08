@@ -27,11 +27,17 @@ const NewsCardGrid = ({ items }) => (
 
 const NewsList = () => {
     const visibleNews = data.news.filter(shouldIncludeNewsItem);
+    const capitalRaisingNews = sortByDateDesc(
+        visibleNews.filter((item) => item.section === 'capital-raising')
+    );
     const sgxNews = sortByDateDesc(
         visibleNews.filter((item) => item.section === 'sgx')
     );
+    // ponytail: omit = NEWS; only known section tags are carved out above
     const otherNews = sortByDateDesc(
-        visibleNews.filter((item) => item.section !== 'sgx')
+        visibleNews.filter(
+            (item) => item.section !== 'sgx' && item.section !== 'capital-raising'
+        )
     );
 
     return (
@@ -48,6 +54,16 @@ const NewsList = () => {
                         className='!text-center futura-condensed-medium'
                     />
                     <NewsCardGrid items={otherNews} />
+                </>
+            )}
+
+            {capitalRaisingNews.length > 0 && (
+                <>
+                    <BaseTitle
+                        title='CAPITAL RAISING'
+                        className='!text-center futura-condensed-medium mt-16 xl:mt-[120px]'
+                    />
+                    <NewsCardGrid items={capitalRaisingNews} />
                 </>
             )}
 

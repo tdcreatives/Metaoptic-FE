@@ -313,6 +313,7 @@
         {
             "id": 15,
             "slug": "metaoptics-shares-close-16-8-higher-proposed-share-placement",
+            "section": "capital-raising",
             "title": "MetaOptics shares close 16.8% higher on proposed share placement",
             "desc": "Proceeds are expected to strengthen the group\u2019s financial position and expand its capital base to support a growing pipeline of global orders",
             "date": "Dec 01, 2025",
@@ -332,7 +333,7 @@
         {
             "id": 16,
             "slug": "metaoptics-announces-strategic-share-placement-to-accelerate-growth-and-meet-rising-global-demand",
-            "section": "sgx",
+            "section": "capital-raising",
             "title": "MetaOptics Announces Strategic Share Placement to Accelerate Growth and Meet Rising Global Demand ",
             "desc": "MetaOptics Ltd a leading-edge semiconductor optics company, announced that it is proposing to raise S$4.85 million through a placement of 6,685,028 new ordinary shares in the capital of the Company",
             "date": "Dec 01, 2025",
@@ -685,6 +686,7 @@
         {
             "id": 35,
             "slug": "metaoptics-ltd-secures-up-to-s-32-million-share-subscription-facility-from-gem-opportunities-fund-isa-ltd",
+            "section": "capital-raising",
             "title": "MetaOptics Ltd Secures up to S$32 Million Share Subscription Facility from GEM Opportunities Fund ISA Ltd.",
             "desc": "MetaOptics entered into a share subscription facility agreement with GEM Opportunities Fund ISA Ltd. for an aggregate commitment of up to S$32 million, providing flexible growth capital drawn down at the Company's discretion.",
             "date": "Nov 23, 2026",
