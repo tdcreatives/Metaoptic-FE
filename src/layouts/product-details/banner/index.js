@@ -4,6 +4,7 @@ import Image from "next/image";
 import clsx from "clsx";
 import BaseButton from "@/components/BaseButton";
 import { removeAllBrTags } from "@/utils";
+import { toDownloadUrl } from "@/utils/product";
 import "./index.scss";
 import useMobile from "@/hooks/useMobile";
 
@@ -15,11 +16,17 @@ const countBrTag = (text) => {
 const ProductDetailsBanner = ({ product }) => {
   const isMobile = useMobile();
   const isExternalLink = product?.buyNow?.toLowerCase().startsWith("http");
+  // Specs / testing sections already show userGuide + installer
+  const hideDownloadsInBanner =
+    !!product?.details?.specifications ||
+    !!product?.details?.specComparison ||
+    !!product?.details?.testingCapabilities;
   return (
     <div className="relative w-full lg:min-h-[calc(100vh-100px)] bg-[#F0F0F0] pb-[60px]">
       <div
-        className="absolute text-white xl:text-[200px] lg:text-[150px] text-[80px] xl:left-[-20px] left-0 xl:top-[-60px] lg:top-[-40px] top-0 futura-condensed-medium uppercase xl:tracking-[1rem] lg:tracking-[0.7rem] tracking-[0.5rem] w-full"
+        className="pointer-events-none absolute left-1/2 top-[40px] xl:top-[20px] lg:top-[24px] -translate-x-1/2 w-full text-center text-white/40 xl:text-[280px] lg:text-[200px] text-[110px] futura-condensed-medium uppercase xl:tracking-[1rem] lg:tracking-[0.7rem] tracking-[0.5rem] leading-none"
         dangerouslySetInnerHTML={{ __html: product?.nameDom }}
+        aria-hidden="true"
         style={{
           whiteSpace: "nowrap",
         }}
@@ -61,8 +68,16 @@ const ProductDetailsBanner = ({ product }) => {
           </div>
         </div>
 
-        <div className="xl:text-[60px] lg:text-[48px] text-[48px] font-medium leading-tight lg:leading-normal text-[#d34c39] uppercase text-center relative z-30 futura-condensed-medium xl:max-w-[70%] lg:max-w-[80%] max-w-[90%] mx-auto xl:mt-0 mt-3">
-          {product?.name}
+        <div className="flex flex-col items-center gap-5 relative z-30 xl:max-w-[70%] lg:max-w-[80%] max-w-[90%] mx-auto xl:mt-0 mt-3">
+          {product?.bannerTag && (
+            <span className="inline-flex items-center justify-center border border-black rounded-full px-8 py-1.5 futura-medium text-[#161616] text-[13px] xl:text-[14px] tracking-[1.5px] uppercase">
+              {product.bannerTag}
+            </span>
+          )}
+
+          <div className="xl:text-[60px] lg:text-[48px] text-[48px] font-medium leading-tight lg:leading-normal text-[#d34c39] uppercase text-center futura-condensed-medium w-full">
+            {product?.name}
+          </div>
         </div>
 
         <div className="xl:text-[28px] lg:text-[24px] text-[20px] futura-medium text-center xl:max-w-[70%] lg:max-w-[80%] mx-auto max-w-[90%]">
@@ -130,28 +145,31 @@ const ProductDetailsBanner = ({ product }) => {
             )
           )}
 
-          {product?.userGuide && (
+          {!hideDownloadsInBanner && product?.userGuide && (
             <BaseButton
               label={product?.userGuide?.name}
               classNameBtn="!text-[#d34c39] md:group-hover:!text-white uppercase !w-full"
               bgDefault="#fff"
               className="!mb-0 !w-full"
               onClick={() => {
-                if (product?.userGuide?.link.toLowerCase().endsWith(".pdf")) {
+                const url = toDownloadUrl(product?.userGuide?.link);
+                if (!url) return;
+                if (url.toLowerCase().endsWith(".pdf")) {
                   const link = document.createElement("a");
-                  link.href = product?.userGuide?.link;
+                  link.href = url;
                   link.download = product?.userGuide?.name || "file";
                   document.body.appendChild(link);
                   link.click();
                   document.body.removeChild(link);
                 } else {
-                  window.open(product?.userGuide?.link, "_blank");
+                  window.open(url, "_blank");
                 }
               }}
             />
           )}
 
-          {product?.installer &&
+          {!hideDownloadsInBanner &&
+            product?.installer &&
             (Array.isArray(product?.installer.link) ? (
               <div className="relative group w-full max-w-xs">
                 <BaseButton
@@ -166,15 +184,17 @@ const ProductDetailsBanner = ({ product }) => {
                       key={index}
                       className="block w-full text-left px-4 py-2 text-[#d34c39] hover:bg-gray-100"
                       onClick={() => {
-                        if (item.link.toLowerCase().endsWith(".pdf")) {
+                        const url = toDownloadUrl(item.link);
+                        if (!url) return;
+                        if (url.toLowerCase().endsWith(".pdf")) {
                           const link = document.createElement("a");
-                          link.href = item.link;
+                          link.href = url;
                           link.download = item?.name || `file-${index + 1}`;
                           document.body.appendChild(link);
                           link.click();
                           document.body.removeChild(link);
                         } else {
-                          window.open(item.link, "_blank");
+                          window.open(url, "_blank");
                         }
                       }}
                     >
@@ -190,15 +210,17 @@ const ProductDetailsBanner = ({ product }) => {
                 bgDefault="#fff"
                 className="!mb-0 !w-full"
                 onClick={() => {
-                  if (product?.installer?.link.toLowerCase().endsWith(".pdf")) {
+                  const url = toDownloadUrl(product?.installer?.link);
+                  if (!url) return;
+                  if (url.toLowerCase().endsWith(".pdf")) {
                     const link = document.createElement("a");
-                    link.href = product?.installer?.link;
+                    link.href = url;
                     link.download = product?.installer?.name || "file";
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
                   } else {
-                    window.open(product?.installer?.link, "_blank");
+                    window.open(url, "_blank");
                   }
                 }}
               />
